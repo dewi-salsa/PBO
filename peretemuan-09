@@ -1,0 +1,119 @@
+package com.mycompany.sistemkafepasokan;
+
+// 1. PARENT CLASS: MENUITEM (DENGAN FITUR DISKON)
+class MenuItem {
+    protected String nama;
+    protected double harga; // protected dipakai agar bisa diakses langsung oleh child class
+    protected double diskonPersen; // contoh: 0.10 = diskon 10%
+
+    public MenuItem(String nama, double harga, double diskonPersen) {
+        this.nama = nama;
+        this.harga = harga;
+        this.diskonPersen = diskonPersen;
+    }
+
+    // Tetap mempertahankan constructor 2 parameter 
+    public MenuItem(String nama, double harga) {
+        this(nama, harga, 0.0); //sehingga diskon otomatis 0% jika tidak diisi 
+    }
+
+    public double hitungHarga() {
+        double setelahDiskon = this.harga - (this.harga * this.diskonPersen);
+        return Math.max(setelahDiskon, 0); // memastikan hasil tidak pernah negatif
+    }
+
+    // menampilkan informasi dasar menu
+    public double getPotonganHarga() {
+        return this.harga - hitungHarga();
+    }
+
+    // menampilkan informasi dasar menu 
+    public void tampilkanInfo() {
+        System.out.println("Menu: " + nama + " | Total: Rp" + hitungHarga());
+    }
+}
+
+// 2. CHILD CLASS: MINUMAN
+class Minuman extends MenuItem {
+    private String ukuran; // "Regular" atau "Large"
+    private boolean dingin;
+
+    public Minuman(String nama, double harga, String ukuran, boolean dingin, double diskonPersen) {
+        super(nama, harga, diskonPersen);
+        this.ukuran = ukuran;
+        this.dingin = dingin;
+    }
+
+    public Minuman(String nama, double harga, String ukuran, boolean dingin) {
+        this(nama, harga, ukuran, dingin, 0.0);
+    }
+
+    @Override
+    public double hitungHarga() {
+        double subtotal = super.harga + (ukuran.equalsIgnoreCase("Large") ? 5000 : 0); 
+        double setelahDiskon = subtotal - (subtotal * diskonPersen);
+        return Math.max(setelahDiskon, 0);
+    }
+
+    @Override
+    public double getPotonganHarga() {
+        double subtotal = super.harga + (ukuran.equalsIgnoreCase("Large") ? 5000 : 0);
+        return subtotal - hitungHarga();
+    }
+
+    @Override
+    public void tampilkanInfo() {
+        String suhu = dingin ? "Es (Dingin)" : "Panas";
+        String infoDiskon = diskonPersen > 0 ? " [Diskon " + (int) (diskonPersen * 100) + "%]" : "";
+        System.out.println("[Minuman] " + nama + " (" + ukuran + ", " + suhu + ")" + infoDiskon + " - Total: Rp" + hitungHarga());
+    }
+}
+
+// 3. CHILD CLASS: MAKANAN
+class Makanan extends MenuItem {
+    private int levelPedas;
+    private boolean isVegetarian;
+
+    public Makanan(String nama, double harga, int levelPedas, boolean isVegetarian, double diskonPersen) {
+        super(nama, harga, diskonPersen);
+        this.levelPedas = levelPedas;
+        this.isVegetarian = isVegetarian;
+    }
+
+    public Makanan(String nama, double harga, int levelPedas, boolean isVegetarian) {
+        this(nama, harga, levelPedas, isVegetarian, 0.0);
+    }
+
+    @Override
+    public void tampilkanInfo() {
+        String tipe = isVegetarian ? "Vegetarian" : "Non-Vegetarian";
+        String infoDiskon = diskonPersen > 0 ? " [Diskon " + (int) (diskonPersen * 100) + "%]" : "";
+        System.out.println("[Makanan] " + nama + " | Level Pedas: " + levelPedas + " | " + tipe + infoDiskon + " - Total: Rp" + hitungHarga());
+    }
+}
+
+// 4. MAIN CLASS
+public class SistemCafe {
+    public static void main(String[] args) {
+        Minuman kopi = new Minuman("Kopi Susu Gula Aren", 22000, "Large", true, 0.10); // 27.000 diskon 10% = 24.300
+        Minuman teh = new Minuman("Matcha Latte", 25000, "Regular", false);           // 25.000 tanpa diskon
+        Makanan nasiGoreng = new Makanan("Nasi Goreng Spesial", 32000, 5, false, 0.10); // 32.000 diskon 10% = 28.800
+        Makanan salad = new Makanan("Caesar Salad", 28000, 0, true);                   // 28.000 tanpa diskon
+
+        // polymorphism
+        MenuItem[] pesanan = {kopi, teh, nasiGoreng, salad};
+
+        double totalBayar = 0;
+        double totalHemat = 0;
+
+        System.out.println("=== STRUK PESANAN CAFE ===");
+        for (MenuItem item : pesanan) {
+            item.tampilkanInfo();
+            totalBayar += item.hitungHarga();
+            totalHemat += item.getPotonganHarga();
+        }
+        System.out.println("==========================");
+        System.out.println("Total Hemat Diskon : Rp" + totalHemat);
+        System.out.println("Total Pembayaran   : Rp" + totalBayar);
+    }
+}
