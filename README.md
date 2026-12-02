@@ -1,13 +1,13 @@
 <div align="center">
 
-<!-- Header Banner: Background Putih, Teks Pink -->
-<img src="https://capsule-render.vercel.app/api?type=rect&color=FFFFFF&height=150&section=header&text=Pemrograman%20Berorientasi%20Objek&fontSize=34&fontColor=BE185D&desc=Kumpulan%20Latihan%20%26%20Praktikum%20Java%20PBO&descSize=16&descAlignY=75&fontAlignY=45" width="100%" />
+  <!-- Header Banner -->
+  <img src="[URL_BANNER_CAPSULE_RENDER]" alt="Banner PBO" />
 
-<p>
-  <img src="https://img.shields.io/badge/Language-Java-DB2777?style=for-the-badge&logo=openjdk&logoColor=DB2777&labelColor=FFF1F7&color=FBCFE8" alt="Java" />
-  <img src="https://img.shields.io/badge/Modul-3%20Pertemuan-DB2777?style=for-the-badge&labelColor=FFF1F7&color=FBCFE8" alt="3 Pertemuan" />
-  <img src="https://img.shields.io/badge/Konsep-OOP-DB2777?style=for-the-badge&labelColor=FFF1F7&color=FBCFE8" alt="OOP" />
-</p>
+  <p>
+    <img src="[URL_BADGE_LANGUAGE]" alt="Language" />
+    <img src="[URL_BADGE_MODUL]" alt="Modul" />
+    <img src="[URL_BADGE_KONSEP_OOP]" alt="Konsep OOP" />
+  </p>
 
 </div>
 
@@ -15,11 +15,13 @@
 
 ### Daftar Materi & Praktikum
 
-| Pertemuan | Class | Ringkasan Materi |
+| Pertemuan | Folder / Class | Ringkasan Materi |
 | :--- | :--- | :--- |
-| **Pertemuan 01** | `QuizGeometri` | Program interaktif menggunakan `Scanner` untuk menghitung luas segitiga, luas persegi panjang, dan keliling lingkaran. |
-| **Pertemuan 02** | `Pertemuan2Main` | Tipe data, method `return` & `void`, persamaan kuadrat (`ax² + bx + c`), fungsi akar, pembulatan `Math`, logika, dan format `printf`. |
-| **Pertemuan 09** | `SistemCafe` | Penerapan OOP (*Inheritance*, *Method Overriding*, *Constructor Overloading*) dengan parent class `MenuItem` dan child class `Minuman` & `Makanan`. |
+| **Pertemuan 01** | `Pertemuan-01` (`QuizGeometri`) | Program interaktif menghitung geometri. |
+| **Pertemuan 02** | `pertemuan-02` (`Pertemuan2Main`) | Tipe data, method `return`, dan format `printf`. |
+| **Pertemuan 03** | `Pertemuan_03` (`SistemPasokanKafe`) | Control statement (`if - else if - else`) dan menu interaktif cek/pasok stok bahan baku kafe. |
+| **Pertemuan 04** | `Pertemuan-04` (`functionandparameterf`) | Method `void` & *return value* (`int`, `double`) dengan parameter, diskon pasokan, serta demonstrasi *pass by value*. |
+| **Pertemuan 09** | `peretemuan-09` (`SistemCafe`) | Penerapan OOP (*Inheritance* pada class `Minuman` & `Makanan`). |
 
 ---
 
