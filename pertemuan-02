@@ -1,0 +1,48 @@
+package com.mycompany.pertemuan2Main;
+
+public class Pertemuan2Main {
+
+    // Method untuk menghitung persamaan kuadrat: y = a * x^2 + b * x + c
+    public static double hitungPersamaanKuadrat(double a, double b, double c, double x) {
+        double y = a * Math.pow(x, 2) + (b * x) + c;
+        return y;
+    }
+
+    // Method untuk menghitung rumus akar: z = sqrt(b + 2)
+    public static double hitungAkar(double b) {
+        return Math.sqrt(b + 2);
+    }
+
+    // Method non-return (void) untuk menampilkan ringkasan perhitungan
+    public static void tampilkanRingkasan(String judul, double nilai) {
+        System.out.printf("%-28s : %.2f%n", judul, nilai);
+    }
+
+    public static void main(String[] args) {
+        // Deklarasi tipe data dan variabel
+        String mataKuliah = "Pemrograman Berorientasi Objek";
+        int pertemuanKe = 2;
+        double a = 2.0;
+        double b = 7.0;
+        double c = 3.0;
+        double x = 4.0;
+        boolean aktif = true;
+
+        // Ekspresi aritmetika dan assignment operator
+        double hasilKuadrat = hitungPersamaanKuadrat(a, b, c, x);
+        double hasilAkar = hitungAkar(b);
+        double selisihAbsolut = Math.abs(hasilKuadrat - hasilAkar);
+        long pembulatanHasil = Math.round(hasilKuadrat);
+
+        // Ekspresi perbandingan dan logika
+        boolean hasilBesar = (hasilKuadrat > 20.0) && aktif;
+
+        // Output dengan printf dan println
+        System.out.println("=== " + mataKuliah + " (Pertemuan " + pertemuanKe + ") ===");
+        tampilkanRingkasan("Hasil y = ax^2 + bx + c", hasilKuadrat);
+        tampilkanRingkasan("Hasil z = sqrt(b + 2)", hasilAkar);
+        tampilkanRingkasan("Selisih Absolut |y - z|", selisihAbsolut);
+        System.out.printf("%-28s : %d%n", "Pembulatan y (Math.round)", pembulatanHasil);
+        System.out.printf("%-28s : %b%n", "Apakah y > 20 dan aktif?", hasilBesar);
+    }
+}
