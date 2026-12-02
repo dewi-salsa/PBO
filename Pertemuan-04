@@ -1,0 +1,61 @@
+package week4_kafe;
+
+import java.util.Scanner;
+
+public class functionandparameterf {
+
+    // 1. Fungsi non-returning value (void) dengan parameter
+    public static void cetakHeaderPasokan(String namaKafe) {
+        System.out.println("==========================================");
+        System.out.println("   SISTEM PASOKAN KAFE - " + namaKafe);
+        System.out.println("==========================================");
+    }
+
+    // 2. Fungsi returning value untuk menghitung stok baru setelah restock
+    public static int hitungStokBaru(int stokAwal, int jumlahMasuk) {
+        return stokAwal + jumlahMasuk;
+    }
+
+    // 3. Fungsi returning value untuk menghitung total biaya pasokan
+    public static double hitungBiayaPasokan(double hargaSatuan, int jumlahMasuk) {
+        double subtotal = hargaSatuan * jumlahMasuk;
+        if (subtotal >= 200000) {
+            return subtotal - (subtotal * 0.05); // Diskon pemasok 5%
+        }
+        return subtotal;
+    }
+
+    // 4. Demonstrasi Pass by Value (nilai variabel asli di main tidak berubah)
+    public static void simulasiPotonganPajak(double totalBiaya) {
+        totalBiaya = totalBiaya * 0.90;
+        System.out.println("[Di dalam fungsi Pass by Value] Simulasi biaya: Rp" + totalBiaya);
+    }
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        cetakHeaderPasokan("KOPI NUSANTARA");
+
+        int stokAwal = 20;
+        System.out.print("Masukkan nama bahan/menu pasokan : ");
+        String namaItem = input.nextLine();
+
+        System.out.print("Masukkan harga beli per unit (Rp)  : ");
+        double hargaBeli = input.nextDouble();
+
+        System.out.print("Masukkan jumlah pasokan masuk      : ");
+        int jumlahMasuk = input.nextInt();
+
+        int stokTerbaru = hitungStokBaru(stokAwal, jumlahMasuk);
+        double totalBayar = hitungBiayaPasokan(hargaBeli, jumlahMasuk);
+
+        System.out.println("\n--- RINGKASAN PASOKAN ---");
+        System.out.println("Item        : " + namaItem);
+        System.out.println("Stok Awal   : " + stokAwal);
+        System.out.println("Stok Baru   : " + stokTerbaru);
+        System.out.printf("Total Bayar : Rp%,.0f\n", totalBayar);
+
+        // Uji Pass by Value
+        simulasiPotonganPajak(totalBayar);
+        System.out.printf("[Di main()] Total Bayar tetap  : Rp%,.0f\n", totalBayar);
+    }
+}
