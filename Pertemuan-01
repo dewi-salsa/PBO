@@ -1,0 +1,37 @@
+import java.util.Scanner;
+
+public class QuizGeometri {
+    public static void main(String[] args) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.println("=== PROGRAM HITUNG GEOMETRI ===");
+            
+            // a. Menghitung Luas Segitiga
+            System.out.println("\n--- a. Luas Segitiga ---");
+            System.out.print("Masukkan alas segitiga: ");
+            double alas = scanner.nextDouble();
+            System.out.print("Masukkan tinggi segitiga: ");
+            double tinggi = scanner.nextDouble();
+            
+            double luasSegitiga = 0.5 * alas * tinggi;
+            System.out.println("Luas Segitiga = " + luasSegitiga);
+            
+            // b. Menghitung Luas Persegi Panjang
+            System.out.println("\n--- b. Luas Persegi Panjang ---");
+            System.out.print("Masukkan panjang: ");
+            double panjang = scanner.nextDouble();
+            System.out.print("Masukkan lebar: ");
+            double lebar = scanner.nextDouble();
+            
+            double luasPersegiPanjang = panjang * lebar;
+            System.out.println("Luas Persegi Panjang = " + luasPersegiPanjang);
+            
+            // c. Menghitung Keliling Lingkaran
+            System.out.println("\n--- c. Keliling Lingkaran ---");
+            System.out.print("Masukkan jari-jari lingkaran (r): ");
+            double r = scanner.nextDouble();
+            
+            double kelilingLingkaran = 2 * Math.PI * r;
+            System.out.println("Keliling Lingkaran = " + kelilingLingkaran);
+        }
+    }
+}
