@@ -1,0 +1,76 @@
+package com.mycompany.SistemKafePasokan1;
+
+public class SistemKafePasokan1 {
+
+    // =========================================================================
+    // 1. A TYPICAL CALLING SEQUENCE (Alur Call Stack: main -> prosesPasokan -> ...)
+    // =========================================================================
+    public static void prosesPasokanHarian() {
+        System.out.println("  [Stack] Masuk ke prosesPasokanHarian()");
+        System.out.println("  [Stack] prosesPasokanHarian() memanggil validasiGudang()");
+        validasiGudang();
+
+        System.out.println("  [Stack] prosesPasokanHarian() memanggil catatPenerimaan()");
+        catatPenerimaan();
+
+        System.out.println("  [Stack] Keluar dari prosesPasokanHarian()");
+    }
+
+    public static void validasiGudang() {
+        System.out.println("    [Stack] Masuk ke validasiGudang() -> Cek kapasitas rak & suhu");
+        System.out.println("    [Stack] Keluar dari validasiGudang()");
+    }
+
+    public static void catatPenerimaan() {
+        System.out.println("    [Stack] Masuk ke catatPenerimaan() -> Verifikasi surat jalan supplier");
+        System.out.println("    [Stack] Keluar dari catatPenerimaan()");
+    }
+
+    // =========================================================================
+    // 2. CALL FRAMES - SIMPLE VARIABLES (Variabel primitif di dalam call frame)
+    // =========================================================================
+    public static double hitungSubtotalPasokan(double hargaSatuan, int jumlahKg) {
+        // Frame hitungSubtotalPasokan memiliki parameter hargaSatuan, jumlahKg, dan variabel lokal subtotal
+        double subtotal = hargaSatuan * jumlahKg;
+        return subtotal;
+    }
+
+    // =========================================================================
+    // 3. CALL FRAMES - REFERENCE VARIABLES (Referensi di stack -> objek di heap)
+    // =========================================================================
+    private static void cetakDaftarPasokan(BahanBaku item1, BahanBaku item2, BahanBaku item3) {
+        // Parameter s1, s2, s3 menyalin alamat referensi objek yang berada di heap
+        System.out.println("  - " + item1.toString());
+        System.out.println("  - " + item2.toString());
+        System.out.println("  - " + item3.toString());
+    }
+
+    public static void main(String[] args) {
+        System.out.println("=== STARTING MAIN (SISTEM KAFE PASOKAN) ===");
+
+        // [Bagian 1] Typical Calling Sequence
+        System.out.println("\n--- 1. Typical Calling Sequence ---");
+        prosesPasokanHarian();
+
+        // [Bagian 2] Call Frames - Simple Variables
+        System.out.println("\n--- 2. Call Frames: Simple Variables ---");
+        double hargaKopi = 125000.0;
+        int qtyKopi = 4;
+        double totalBiayaKopi = hitungSubtotalPasokan(hargaKopi, qtyKopi);
+        System.out.println("  Total biaya pasokan kopi (" + qtyKopi + " kg @ Rp" + hargaKopi + "): Rp" + totalBiayaKopi);
+
+        // [Bagian 3] Call Frames - Reference Variables
+        System.out.println("\n--- 3. Call Frames: Reference Variables ---");
+        BahanBaku b1 = new BahanBaku("BHN-01", "Biji Kopi Arabika", 12, 125000.0);
+        BahanBaku b2 = new BahanBaku("BHN-02", "Susu UHT Full Cream", 24, 18500.0);
+        BahanBaku b3 = new BahanBaku("BHN-03", "Gula Aren Cair", 10, 32000.0);
+
+        // Memodifikasi state objek di heap melalui referensi b2
+        b2.tambahStok(6);
+
+        cetakDaftarPasokan(b1, b2, b3);
+        System.out.println("  Total jenis pasokan terdaftar (static): " + BahanBaku.totalJenisPasokan);
+
+        System.out.println("\n=== LEAVING MAIN ===");
+    }
+}
