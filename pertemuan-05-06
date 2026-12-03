@@ -1,0 +1,168 @@
+package sistemkafepasokan;
+
+import java.util.Scanner;
+
+public class SistemKafePasokan {
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        // Inisialisasi data awal menggunakan Array standar
+        BahanBaku[] daftarPasokan = new BahanBaku[10];
+        int jumlahBahan = 3;
+        daftarPasokan[0] = new BahanBaku("B01", "Biji Kopi Arabika", 5000, "gram");
+        daftarPasokan[1] = new BahanBaku("B02", "Susu UHT Full Cream", 12000, "ml");
+        daftarPasokan[2] = new BahanBaku("B03", "Gula Aren Cair", 3000, "ml");
+
+        MenuKafe[] daftarMenu = new MenuKafe[10];
+        int jumlahMenu = 3;
+        daftarMenu[0] = new MenuKafe("M01", "Kopi Susu Gula Aren", 22000, 15);
+        daftarMenu[1] = new MenuKafe("M02", "Americano Iced", 18000, 20);
+        daftarMenu[2] = new MenuKafe("M03", "Croissant Butter", 25000, 10);
+
+        MejaKafe[] daftarMeja = new MejaKafe[5];
+        for (int i = 0; i < daftarMeja.length; i++) {
+            daftarMeja[i] = new MejaKafe(i + 1);
+        }
+
+        int pilihan;
+        do {
+            System.out.println("\n==========================================");
+            System.out.println("   SISTEM KAFE & PASOKAN (ENCAPSULATION)  ");
+            System.out.println("==========================================");
+            System.out.println("1. Lihat Stok Pasokan Bahan Baku");
+            System.out.println("2. Tambah Stok Pasokan Masuk");
+            System.out.println("3. Pemakaian Bahan Baku Dapur");
+            System.out.println("4. Lihat Daftar Menu & Pemesanan Kafe");
+            System.out.println("5. Kelola Reservasi Meja Kafe");
+            System.out.println("0. Keluar");
+            System.out.print("Pilih menu [0-5]: ");
+            pilihan = input.nextInt();
+            input.nextLine(); // Membersihkan buffer newline
+
+            switch (pilihan) {
+                case 1:
+                    System.out.println("\n--- DATA STOK PASOKAN BAHAN BAKU ---");
+                    for (int i = 0; i < jumlahBahan; i++) {
+                        System.out.printf("%s | %-22s | Stok: %d %s\n",
+                                daftarPasokan[i].getKodeBahan(),
+                                daftarPasokan[i].getNamaBahan(),
+                                daftarPasokan[i].getJumlahStok(),
+                                daftarPasokan[i].getSatuan());
+                    }
+                    break;
+
+                case 2:
+                    System.out.print("\nMasukkan Kode Bahan (contoh: B01): ");
+                    String kodeTambah = input.nextLine();
+                    boolean ketemuTambah = false;
+
+                    for (int i = 0; i < jumlahBahan; i++) {
+                        if (daftarPasokan[i].getKodeBahan().equalsIgnoreCase(kodeTambah)) {
+                            System.out.print("Jumlah pasokan masuk (" + daftarPasokan[i].getSatuan() + "): ");
+                            int jmlMasuk = input.nextInt();
+                            daftarPasokan[i].tambahPasokan(jmlMasuk);
+                            ketemuTambah = true;
+                            break;
+                        }
+                    }
+                    if (!ketemuTambah) {
+                        System.out.println("Kode bahan tidak ditemukan!");
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("\nMasukkan Kode Bahan yang dipakai: ");
+                    String kodePakai = input.nextLine();
+                    boolean ketemuPakai = false;
+
+                    for (int i = 0; i < jumlahBahan; i++) {
+                        if (daftarPasokan[i].getKodeBahan().equalsIgnoreCase(kodePakai)) {
+                            System.out.print("Jumlah bahan terpakai (" + daftarPasokan[i].getSatuan() + "): ");
+                            int jmlPakai = input.nextInt();
+                            if (daftarPasokan[i].pakaiBahan(jmlPakai)) {
+                                System.out.println("Pemakaian dicatat. Sisa stok: "
+                                        + daftarPasokan[i].getJumlahStok() + " " + daftarPasokan[i].getSatuan());
+                            }
+                            ketemuPakai = true;
+                            break;
+                        }
+                    }
+                    if (!ketemuPakai) {
+                        System.out.println("Kode bahan tidak ditemukan!");
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("\n--- DAFTAR MENU KAFE ---");
+                    for (int i = 0; i < jumlahMenu; i++) {
+                        System.out.printf("%s | %-22s | Rp %.0f | Tersedia: %d porsi\n",
+                                daftarMenu[i].getKodeMenu(),
+                                daftarMenu[i].getNamaMenu(),
+                                daftarMenu[i].getHarga(),
+                                daftarMenu[i].getStokPorsi());
+                    }
+                    System.out.print("\nMasukkan Kode Menu yang dipesan (atau 0 untuk batal): ");
+                    String kodePesan = input.nextLine();
+                    if (!kodePesan.equals("0")) {
+                        boolean menuAda = false;
+                        for (int i = 0; i < jumlahMenu; i++) {
+                            if (daftarMenu[i].getKodeMenu().equalsIgnoreCase(kodePesan)) {
+                                menuAda = true;
+                                System.out.print("Jumlah porsi: ");
+                                int qty = input.nextInt();
+                                if (daftarMenu[i].prosesPesan(qty)) {
+                                    double total = daftarMenu[i].getHarga() * qty;
+                                    System.out.printf("Pesanan berhasil! Total Bayar: Rp %.0f\n", total);
+                                } else {
+                                    System.out.println("[Gagal] Stok menu tidak mencukupi atau jumlah tidak valid.");
+                                }
+                                break;
+                            }
+                        }
+                        if (!menuAda) {
+                            System.out.println("Kode menu tidak ditemukan!");
+                        }
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("\n--- STATUS MEJA KAFE ---");
+                    for (MejaKafe meja : daftarMeja) {
+                        String status = meja.isTerisi() ? "Terisi (" + meja.getNamaPemesan() + ")" : "Kosong";
+                        System.out.println("Meja No. " + meja.getNomorMeja() + " : " + status);
+                    }
+                    System.out.print("\nPilih Nomor Meja yang ingin dipesan (1-5, atau 0 batal): ");
+                    int noMeja = input.nextInt();
+                    input.nextLine();
+                    if (noMeja >= 1 && noMeja <= daftarMeja.length) {
+                        MejaKafe mejaDipilih = daftarMeja[noMeja - 1];
+                        if (!mejaDipilih.isTerisi()) {
+                            System.out.print("Masukkan Nama Pelanggan: ");
+                            String namaPelanggan = input.nextLine();
+                            if (mejaDipilih.pesanMeja(namaPelanggan)) {
+                                System.out.println("Meja No. " + noMeja + " berhasil dipesan atas nama " + mejaDipilih.getNamaPemesan());
+                            }
+                        } else {
+                            System.out.print("Meja sedang terisi. Kosongkan meja sekarang? (y/n): ");
+                            String jawab = input.nextLine();
+                            if (jawab.equalsIgnoreCase("y")) {
+                                mejaDipilih.kosongkanMeja();
+                                System.out.println("Meja No. " + noMeja + " sudah dikosongkan.");
+                            }
+                        }
+                    }
+                    break;
+
+                case 0:
+                    System.out.println("Program selesai. Terima kasih!");
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak valid!");
+            }
+        } while (pilihan != 0);
+
+        input.close();
+    }
+}
