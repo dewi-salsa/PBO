@@ -23,7 +23,7 @@
 | **Pertemuan 04** | `Pertemuan-04` | `Functionandparameter4` | Method `void` & `return value` (`int`, `double`) dengan parameter. |
 | **Pertemuan 05–06** | `pertemuan-05-06` | `SistemCafe` | Penerapan OOP (*Inheritance* pada class `Minuman` & `Makanan`). |
 | **Pertemuan 07** | `pertemuan-07` | `Sequence` | materi ini membahas `alokasi` dan `dealokasi memori` saat progam java dijalankan. |
-| **Pertemuan 08–09** | `pertemuan-08-09` | 'pewarisan dalam OOP' | Contoh kelas `employee` sebagai induk dan `lecturer` (`extends employee`) sebagai turunan. |
+| **Pertemuan 08–09** | `pertemuan-08-09` | `pewarisan dalam OOP` | Contoh kelas `employee` sebagai induk dan `lecturer` (`extends employee`) sebagai turunan. |
 
 ---
 
