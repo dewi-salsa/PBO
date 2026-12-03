@@ -27,14 +27,15 @@ Setiap folder di dalam repositori ini merupakan proyek mandiri yang berdiri send
 
 | Folder Pertemuan | Topik Materi | Daftar File | Konsep Utama yang Diimplementasikan |
 | :--- | :--- | :--- | :--- |
-| [`Sesi_01_Pengenalan_OOP`](./Sesi_01_Pengenalan_OOP) | Pengenalan PBO | `Main.java` | Struktur dasar `class`, method `main()`, dan tampilan output katalog menu & stok awal kafe. |
-| [`Sesi_02_TipeData_Variabel_Method_Ekspresi`](./Sesi_02_TipeData_Variabel_Method_Ekspresi) | Tipe Data, Variabel, Method & Ekspresi | `Main.java` | Deklarasi variabel (`String`, `int`, `double`, `boolean`), operasi aritmatika subtotal/pajak, dan method dasar. |
-| [`Sesi_03_Control_Statement`](./Sesi_03_Control_Statement) | Control Statement | `Main.java` | Input pengguna (`Scanner`), percabangan `switch-case` untuk menu utama, dan validasi stok/diskon dengan `if-else`. |
-| [`Sesi_04_Function_dan_Parameter`](./Sesi_04_Function_dan_Parameter) | Function & Parameter | `Main.java` | Pemisahan fungsi *returning value* (`hitungSubtotal`, `hitungDiskon`) dan fungsi `void` (`tampilkanMenu`, `cetakStruk`). |
-| [`Sesi_05_Encapsulation_Concept`](./Sesi_05_Encapsulation_Concept) | Encapsulation (Concept) | `MenuItem.java`, `BahanBaku.java`, `Main.java` | Pemisahan *class* model dengan atribut `private` serta pintu akses **Getter & Setter** untuk menjaga keamanan data stok dan harga. |
-| [`Sesi_06_Encapsulation_Case_Study`](./Sesi_06_Encapsulation_Case_Study) | Encapsulation (Case Study) | `MenuItem.java`, `BahanBaku.java`, `Meja.java`, `InputKafe.java`, `Main.java` | Pemisahan arsitektur multi-class (*Model*, *Input Handler*, *Main*), pengelolaan array standar, serta pengiriman parameter berbasis objek. |
-| [`Sesi_07_Memory_Management`](./Sesi_07_Memory_Management) | Memory Management | `MenuItem.java`, `BahanBaku.java`, `Meja.java`, `InputKafe.java`, `Main.java` | Penggunaan `static` variable/method untuk nomor transaksi global, pelacakan *Call Stack*, *Simple Variables Frame*, dan *Reference Variables Frame*. |
-| [`Sesi_08_09_Inheritance`](./Sesi_08_09_Inheritance) | Inheritance (Basic & Details) | `MenuItem.java`, `Minuman.java`, `Makanan.java`, `BahanBaku.java`, `Meja.java`, `InputKafe.java`, `Main.java` | Penerapan **Hierarchical Inheritance** (`extends`, `protected`, `super(...)`, `@Override`, dan operator `instanceof`). |
+| [Pertemuan_01_Pengenalan_OOP](./Pertemuan_01_Pengenalan_OOP) | Pengenalan PBO | Main.java | Struktur dasar class, method main(), dan tampilan output katalog menu & stok awal kafe. |
+| [Pertemuan_02_TipeData_Variabel_Method_Ekspresi](./Pertemuan_02_TipeData_Variabel_Method_Ekspresi) | Tipe Data, Variabel, Method & Ekspresi | Main.java | Deklarasi variabel (String, int, double, boolean), operasi aritmatika subtotal/pajak, dan method dasar. |
+| [Pertemuan_03_Control_Statement](./Pertemuan_03_Control_Statement) | Control Statement | Main.java | Input pengguna (Scanner), percabangan switch-case untuk menu utama, dan validasi stok/diskon dengan if-else. |
+| [Pertemuan_04_Function_dan_Parameter](./Pertemuan_04_Function_dan_Parameter) | Function & Parameter | Main.java | Pemisahan fungsi returning value (hitungSubtotal, hitungDiskon) dan fungsi void (tampilkanMenu, cetakStruk). |
+| [Pertemuan_05_Encapsulation_Concept](./Pertemuan_05_Encapsulation_Concept) | Encapsulation (Concept) | MenuItem.java, BahanBaku.java, Main.java | Pemisahan class model dengan atribut private serta pintu akses *Getter & Setter* untuk menjaga keamanan data stok dan harga. |
+| [Pertemuan_06_Encapsulation_Case_Study](./Pertemuan_06_Encapsulation_Case_Study) | Encapsulation (Case Study) | MenuItem.java, BahanBaku.java, Meja.java, InputKafe.java, Main.java | Pemisahan arsitektur multi-class (Model, Input Handler, Main), pengelolaan array standar, serta pengiriman parameter berbasis objek. |
+| [Pertemuan_07_Memory_Management](./Pertemuan_07_Memory_Management) | Memory Management | MenuItem.java, BahanBaku.java, Meja.java, InputKafe.java, Main.java | Penggunaan static variable/method untuk nomor transaksi global, pelacakan Call Stack, Simple Variables Frame, dan Reference Variables Frame. |
+| [Pertemuan_08_09_Inheritance](./Pertemuan_08_09_Inheritance) | Inheritance (Basic & Details) | MenuItem.java, Minuman.java, Makanan.java, BahanBaku.java, Meja.java, InputKafe.java, Main.java | Penerapan *Hierarchical Inheritance* (extends, protected, super(...), @Override, dan operator instanceof). |
+
 
 ## Fitur Utama Program (Versi Final Sesi 8 & 9)
 1. **Hierarki Menu Berbasis Subclass:** Pemisahan kategori menu menjadi kelas induk `MenuItem` dan kelas turunan (`Minuman` dan `Makanan`), lengkap dengan atribut serta perilaku spesifik di tiap turunan.
