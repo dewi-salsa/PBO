@@ -18,7 +18,7 @@ Repositori ini berisi kumpulan kode sumber (*source code*) proyek mandiri mata k
 ## Identitas Mahasiswa
 * **Nama:** Dewi Salsabila Noviana
 * **NIM:** 20250801231
-* **Kelas:** CR001 *(sesuaikan jika berbeda)*
+* **Kelas:** CR001 
 * **Mata Kuliah:** Pemrograman Berorientasi Objek (Java)
 
 ## Struktur Direktori & Evolusi Materi
