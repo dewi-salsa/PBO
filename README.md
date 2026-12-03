@@ -17,13 +17,13 @@
 
 | Pertemuan | Folder | Class Utama | Ringkasan Materi |
 | :--- | :--- | :--- | :--- |
-| **Pertemuan 01** | `Pertemuan-01` / `Pertemuan_01` | `QuizGeometri` | Program interaktif menghitung geometri. |
+| **Pertemuan 01** | `Pertemuan-01` | `QuizGeometri` | Program interaktif menghitung geometri. |
 | **Pertemuan 02** | `pertemuan-02` | `Pertemuan2Main` | Tipe data, method `return`, dan menu interaktif. |
 | **Pertemuan 03** | `pertemuan-03` | `SistemPasokankata` | Control statement (`if - else if - else`). |
 | **Pertemuan 04** | `Pertemuan-04` | `Functionandparameter4` | Method `void` & `return value` (`int`, `double`) dengan parameter. |
 | **Pertemuan 05–06** | `pertemuan-05-06` | `SistemCafe` | Penerapan OOP (*Inheritance* pada class `Minuman` & `Makanan`). |
-| **Pertemuan 07** | `pertemuan-07` | 'Sequence' | materi ini membahas alokasi dan dealokasi memori saat progam java dijalankan. |
-| **Pertemuan 08–09** | `pertemuan-08-09` | 'pewarisan dalam OOP' | Contoh kelas employee sebagai induk dan lecturer (extends employee) sebagai turunan. |
+| **Pertemuan 07** | `pertemuan-07` | `Sequence` | materi ini membahas `alokasi` dan `dealokasi memori` saat progam java dijalankan. |
+| **Pertemuan 08–09** | `pertemuan-08-09` | 'pewarisan dalam OOP' | Contoh kelas `employee` sebagai induk dan `lecturer` (`extends employee`) sebagai turunan. |
 
 ---
 
