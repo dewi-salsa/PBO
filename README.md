@@ -13,15 +13,17 @@
 
 ---
 
-### Daftar Materi & Praktikum
+## Daftar Materi & Praktikum
 
-| Pertemuan | Folder / Class | Ringkasan Materi |
-| :--- | :--- | :--- |
-| **Pertemuan 01** | `Pertemuan-01` (`QuizGeometri`) | Program interaktif menghitung geometri. |
-| **Pertemuan 02** | `pertemuan-02` (`Pertemuan2Main`) | Tipe data, method `return`, dan format `printf`. |
-| **Pertemuan 03** | `Pertemuan_03` (`SistemPasokanKafe`) | Control statement (`if - else if - else`) dan menu interaktif cek/pasok stok bahan baku kafe. |
-| **Pertemuan 04** | `Pertemuan-04` (`functionandparameterf`) | Method `void` & *return value* (`int`, `double`) dengan parameter, diskon pasokan, serta demonstrasi *pass by value*. |
-| **Pertemuan 09** | `peretemuan-09` (`SistemCafe`) | Penerapan OOP (*Inheritance* pada class `Minuman` & `Makanan`). |
+| Pertemuan | Folder | Class Utama | Ringkasan Materi |
+| :--- | :--- | :--- | :--- |
+| **Pertemuan 01** | `Pertemuan-01` / `Pertemuan_01` | `QuizGeometri` | Program interaktif menghitung geometri. |
+| **Pertemuan 02** | `pertemuan-02` | `Pertemuan2Main` | Tipe data, method `return`, dan menu interaktif. |
+| **Pertemuan 03** | `pertemuan-03` | `SistemPasokankata` | Control statement (`if - else if - else`)[cite: 1]. |
+| **Pertemuan 04** | `Pertemuan-04` | `Functionandparameter4` | Method `void` & `return value` (`int`, `double`) dengan parameter[cite: 1]. |
+| **Pertemuan 05–06** | `pertemuan-05-06` | `SistemCafe` | Penerapan OOP (*Inheritance* pada class `Minuman` & `Makanan`)[cite: 1]. |
+| **Pertemuan 07** | `pertemuan-07` | — | Materi dan latihan praktikum Pertemuan 07[cite: 1]. |
+| **Pertemuan 08–09** | `pertemuan-08-09` | — | Materi dan latihan praktikum Pertemuan 08–09[cite: 1]. |
 
 ---
 
